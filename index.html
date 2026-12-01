@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navegación -->
+  <header class="header">
+    <h1> Flow App </h1>
+    <p class="subtitle"> Aplicación de tareas </p>
+    <nav>
+      <ul>
+        <li> <a href="#tareas"> Tareas </a> </li>
+        <li> <a href="#agregar"> Agregar tarea </a> </li>
+        <li> <a href="#estadisticas"> Estadisticas </a> </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Lista de tareas -->
+    <section id="tareas" class="section">
+      <h2> Mis tareas </h2>
+      <div class="filtros">
+        <button class="filtro-btn active" id="filtro-todas" onclick="toggleFiltro('todas')" >Todas</button>
+        <button class="filtro-btn" id="filtro-pendientes" onclick="toggleFiltro('pendientes')">Pendientes</button>
+        <button class="filtro-btn" id="filtro-completadas" onclick="toggleFiltro('completadas')">Completadas</button>
+      </div>
+      <div>
+        <input 
+        type="search"
+        class="busqueda"
+        id="busqueda"
+        placeholder="Buscar tarea..."  />
+      </div>
+
+      <div id="lista-tareas" class="lista-tareas"> </div>
+    </section>
+
+
+    <!-- Formulario -->
+    <section id="agregar" class="section">
+      <h2> Agregar Tarea </h2>
+      <form id="form-tarea">
+        <div class="campo">
+          <label for="titulo">Titulo</label>
+          <input type="text" id="titulo" placeholder="Ej: Revisar informe">
+          <span class="error" id="error-titulo"></span>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripcion</label>
+          <textarea id="descripcion" rows="2" placeholder="detalles opcionales"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="prioridad">Prioridad</label>
+          <select id="prioridad">
+            <option value="baja"> Baja </option>
+            <option value="media" selected> Media </option>
+            <option value="alta"> Alta </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha limite</label>
+          <input type="date" id="fecha">
+        </div>
+
+        <p id="mensaje-resultado" class="mensaje"></p>
+
+        <p id="estado-vacio" class="estado-vacio" hidden></p>
+        <button type="submit" class="btn-primario">
+          Agregar tarea
+        </button>
+      </form>
+
+    </section>
+
+
+    <!-- Estadisticas -->
+    <section id="estadisticas" class="section">
+      <h2> Estadisticas</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-numero" id="stat-total">0</span>
+          <div class="stat-label"> Total</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-numero" id="stat-pendientes"> 0 </span>
+          <div class="stat-label"> Pendientes</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-numero" id="stat-completadas"> 0 </span>
+          <div class="stat-label"> Completadas</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
