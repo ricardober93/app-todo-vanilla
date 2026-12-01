@@ -6,7 +6,7 @@ let tareas = [{
   completada: false,
   prioridad: "baja",
   descripcion: "",
-  fecha: ""
+  fecha: new Date().toISOString()
 }];
 
 // referencias del DOM
