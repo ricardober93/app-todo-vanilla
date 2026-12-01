@@ -320,7 +320,7 @@ select:focus{
 }
 
 .stat-label{
-  color: #64748b;
+  color: var(--color-primario);
   font-size:0.9rem;
 }
 
