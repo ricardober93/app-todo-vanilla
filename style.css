@@ -130,7 +130,10 @@ main {
 .busqueda {
   width: 100%;
   margin-bottom: 0.75rem;
-  
+  padding: 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  font: inherit;
 }
 
 
@@ -158,6 +161,23 @@ main {
 
 .tarea.completada .titulo-tarea {
   text-decoration: line-through;
+}
+
+.contenido-tarea {
+  min-width: 0;
+}
+
+.desc,
+.fecha-tarea {
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .prioridad {
@@ -299,24 +319,27 @@ select:focus{
   color: var(--color-primario);
 }
 
-stat-label{
+.stat-label{
   color: #64748b;
   font-size:0.9rem;
 }
 
 /* ========== RESPONSIVE ========== */
 
-@media (min-width: 768px) and (max-width: 1080px) {
-
+@media (max-width: 480px) {
   .header {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.25rem 1rem;
+    padding: 1rem;
+  }
+
+  nav,
+  nav ul,
+  main {
+    width: 100%;
   }
 
   nav ul {
-    justify-content: center;
-    gap: 1.25rem;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .tarea {
