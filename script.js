@@ -5,7 +5,8 @@ let tareas = [{
   titulo: "Aprender a programar",
   completada: false,
   prioridad: "baja",
-  descripcion: ""
+  descripcion: "",
+  fecha: new Date().toISOString()
 }];
 
 // referencias del DOM
@@ -15,6 +16,7 @@ const tituloInput = $("#titulo");
 
 const descriptionInput = $("#descripcion");
 const mensaje = $("#mensaje-resultado");
+const fechaInput = $("#fecha");
 
 //Tomar la referencia del input #busqueda
 const busquedaInput = $("#busqueda")
@@ -104,6 +106,7 @@ function agregarTarea(evento) {
     id: generateId(),
     titulo: titulo,
     descripcion: descripcion,
+    fecha: fechaInput.value,
     prioridad: prioridad,
     completada: false
   }
