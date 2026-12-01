@@ -5,7 +5,8 @@ let tareas = [{
   titulo: "Aprender a programar",
   completada: false,
   prioridad: "baja",
-  descripcion: ""
+  descripcion: "",
+  fecha: ""
 }];
 
 // referencias del DOM
@@ -15,6 +16,7 @@ const tituloInput = $("#titulo");
 
 const descriptionInput = $("#descripcion");
 const mensaje = $("#mensaje-resultado");
+const fechaInput = $("#fecha");
 
 //Tomar la referencia del input #busqueda
 const busquedaInput = $("#busqueda")
@@ -104,6 +106,7 @@ function agregarTarea(evento) {
     id: generateId(),
     titulo: titulo,
     descripcion: descripcion,
+    fecha: fechaInput.value,
     prioridad: prioridad,
     completada: false
   }
@@ -168,6 +171,8 @@ function mostrarTareas() {
     <div class="contenido-tarea">
       <strong class="titulo-tarea" id="titulo-tarea" > ${tarea.titulo}  </strong>
       ${tarea.descripcion ? ` <p class="desc"> ${tarea.descripcion} </p>  ` : ""}
+      ${tarea.fecha ? ` <p class="fecha"> ${tarea.fecha} </p>  ` : ""}
+
       <div class="acciones">
          <button class="btn-accion btn-completar" onclick="toggleCompletada('${tarea.id}')" > 
           ${tarea.completada ? "Reabrir" : "Completar"}
